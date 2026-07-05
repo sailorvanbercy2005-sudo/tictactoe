@@ -1,1 +1,41 @@
-/* You can add global styles to this file, and also import other style files */
+/* src/styles.css — Source unique de vérité visuelle. */
+
+:root {
+  /* Couleurs des pions. */
+  --color-o: #2563eb;          /* rond : bleu */
+  --color-x: #dc2626;          /* croix : rouge */
+
+  /* Couleurs de l'interface. */
+  --color-bg: #f8fafc;
+  --color-board: #1e293b;      /* lignes de la grille */
+  --color-cell-bg: #ffffff;
+  --color-cell-hover: #e2e8f0;
+  --color-cell-disabled: #f1f5f9;
+  --color-text: #0f172a;
+  --color-win: #bbf7d0;        /* surlignage cases gagnantes */
+
+  /* Dimensions. */
+  --cell-size: 6rem;           /* taille d'une case */
+  --cell-font: 3rem;           /* taille du pion */
+  --gap: 0.4rem;               /* écart entre cases */
+  --radius: 0.5rem;
+
+  /* Boutons. */
+  --color-btn: #1e293b;
+  --color-btn-text: #ffffff;
+  --color-btn-hover: #334155;
+  --color-btn-disabled: #cbd5e1;
+
+  /* Espacements généraux. */
+  --space: 1rem;
+  --space-lg: 2rem;
+}
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: system-ui, sans-serif;
+}
+
+

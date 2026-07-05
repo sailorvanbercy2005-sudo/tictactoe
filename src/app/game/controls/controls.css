@@ -1,0 +1,39 @@
+/* game/controls/controls.css */
+
+.controls {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space);
+  margin-top: var(--space-lg);
+}
+
+.controls__status {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin: 0;
+}
+
+.controls__buttons {
+  display: flex;
+  gap: var(--space);
+}
+
+button {
+  font: inherit;
+  padding: 0.6rem 1.2rem;
+  border: none;
+  border-radius: var(--radius);
+  background: var(--color-btn);
+  color: var(--color-btn-text);
+  cursor: pointer;
+}
+
+button:hover:not(:disabled) {
+  background: var(--color-btn-hover);
+}
+
+button:disabled {
+  background: var(--color-btn-disabled);
+  cursor: default;
+}

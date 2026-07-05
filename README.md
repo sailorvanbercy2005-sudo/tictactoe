@@ -1,59 +1,75 @@
-# Morpion
+# Morpion (Tic-Tac-Toe)
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.0.4.
+Jeu de morpion développé en Angular. Le joueur affronte un adversaire informatique qui place ses pions aléatoirement sur les cases libres.
 
-## Development server
+## Prérequis
 
-To start a local development server, run:
+- Node.js 20.19 ou supérieur
+- npm
 
-```bash
+Vérifier les versions installées :
+
+```
+node --version
+npm --version
+```
+
+## Installation
+
+À la racine du projet :
+
+```
+npm install
+```
+
+## Lancer l'application
+
+```
 ng serve
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+Puis ouvrir un navigateur à l'adresse indiquée dans le terminal (par défaut http://localhost:4200).
 
-## Code scaffolding
+Si la commande `ng` n'est pas reconnue, utiliser :
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
+```
+npm start
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+## Comment jouer
 
-```bash
-ng generate --help
+1. Au démarrage, choisir son pion : croix (X) ou rond (O).
+2. Le joueur humain commence toujours. Cliquer sur une case libre pour jouer. L'ordinateur répond immédiatement sur une case libre au hasard.
+3. La partie s'arrête dès qu'un joueur aligne le nombre de pions requis, ou sur un match nul si le plateau est plein.
+
+## Commandes disponibles pendant la partie
+
+- **Annuler** : revient au tour précédent (disponible uniquement en cours de partie).
+- **Rejouer** : relance une partie avec le même pion.
+- **Changer de pion** : revient à l'écran de choix du pion.
+
+## Faire évoluer le jeu
+
+Les règles du jeu sont centralisées dans un seul fichier : `src/app/game/config.ts`.
+
+Pour passer d'un plateau 3x3 à un plateau 4x4 où il faut aligner 4 pions pour gagner, modifier les valeurs par défaut :
+
+```
+export const DEFAULT_CONFIG: GameConfig = {
+  size: 4,       // plateau 4x4
+  winLength: 4,  // 4 pions alignés pour gagner
+};
 ```
 
-## Building
+L'interface (taille de la grille) et la logique (détection de victoire) s'adaptent automatiquement à ces valeurs.
 
-To build the project run:
+Le pion du joueur n'est pas défini ici : il est choisi au lancement de chaque partie via l'écran de sélection.
 
-```bash
-ng build
-```
+Les réglages visuels (couleurs des pions, taille des cases, espacements) sont centralisés dans `src/styles.css`, dans le bloc `:root`.
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+## Structure du projet
 
-## Running unit tests
+Le code est organisé en deux couches distinctes :
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+- **Domaine** (`src/app/game/`, fichiers TypeScript purs) : les règles du jeu, sans aucune dépendance à Angular (types, configuration, construction du plateau, détection de victoire, coup de l'ordinateur).
+- **Couche Angular** : un service de gestion d'état à base de signals (`game-store.ts`) et des composants d'affichage (plateau, cellule, contrôles).

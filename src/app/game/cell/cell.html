@@ -1,0 +1,10 @@
+<!-- game/cell/cell.html -->
+<button
+  class="cell"
+  [class.cell--x]="value() === 'X'"
+  [class.cell--o]="value() === 'O'"
+  [disabled]="!playable()"
+  (click)="onClick()"
+>
+  {{ value() }}
+</button>

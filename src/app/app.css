@@ -1,0 +1,53 @@
+/* app.css */
+
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: var(--space-lg);
+  box-sizing: border-box;
+}
+
+.app__title {
+  margin: 0 0 var(--space-lg);
+  font-size: 2rem;
+}
+
+.choice {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space);
+  font-size: 1.25rem;
+}
+
+.choice__buttons {
+  display: flex;
+  gap: var(--space);
+}
+
+/* app.css — ajouts pour l'écran de choix */
+
+.choice__btn {
+  font-size: 1.5rem;
+  font-weight: bold;
+  padding: 1rem 2rem;
+  color: #ffffff;
+}
+
+.choice__btn--x {
+  background: var(--color-x);
+}
+
+.choice__btn--o {
+  background: var(--color-o);
+}
+
+.choice__btn--x:hover {
+  filter: brightness(1.1);
+}
+
+.choice__btn--o:hover {
+  filter: brightness(1.1);
+}

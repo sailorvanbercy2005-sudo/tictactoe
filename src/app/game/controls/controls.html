@@ -1,0 +1,9 @@
+<div class="controls">
+  <p class="controls__status">{{ message() }}</p>
+
+  <div class="controls__buttons">
+    <button (click)="undo()" [disabled]="!canUndo()">Annuler</button>
+    <button (click)="reset()">Rejouer</button>
+    <button (click)="changePlayer()">Changer de pion</button>
+  </div>
+</div>

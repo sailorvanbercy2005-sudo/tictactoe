@@ -1,0 +1,34 @@
+/* game/cell/cell.css */
+
+.cell {
+  width: var(--cell-size);
+  height: var(--cell-size);
+  font-size: var(--cell-font);
+  font-weight: bold;
+  background: var(--color-cell-bg);
+  border: none;
+  border-radius: var(--radius);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cell:hover:not(:disabled) {
+  background: var(--color-cell-hover);
+}
+
+.cell:disabled {
+  cursor: default;
+  background: var(--color-cell-disabled);
+}
+
+/* game/cell/cell.css — ajouts */
+
+.cell--x {
+  color: var(--color-x);
+}
+
+.cell--o {
+  color: var(--color-o);
+}
